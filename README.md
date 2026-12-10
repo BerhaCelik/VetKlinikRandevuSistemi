@@ -27,3 +27,7 @@ ASP.NET Core MVC, C#, Entity Framework Core, ASP.NET Core Identity, SQL Server /
 ModelContextProtocol.AspNetCore, Bootstrap 5, HTML5, CSS3, JavaScript, jQuery
 
 > Proje geliştirme aşamasındadır. Rapor bölümleri (ER diyagramı, ekran görüntüleri, API ve MCP dokümantasyonu) ilerleyen commit'lerde eklenecektir.
+
+## Çalıştırma
+
+dotnet run --project src/VetKlinik.Web
