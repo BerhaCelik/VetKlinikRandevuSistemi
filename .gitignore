@@ -482,3 +482,9 @@ $RECYCLE.BIN/
 
 # Vim temporary swap files
 *.swp
+
+# Gizli ayarlar ve yerel veritabani
+appsettings.Development.json
+secrets.json
+*.db
+*.sqlite
