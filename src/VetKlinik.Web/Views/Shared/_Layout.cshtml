@@ -26,6 +26,15 @@
                         <li class="nav-item">
                             <a class="nav-link text-dark" asp-area="" asp-controller="Home" asp-action="Privacy">Privacy</a>
                         </li>
+						@if (User.IsInRole("Admin"))
+{
+    <li class="nav-item">
+        <a class="nav-link text-dark" asp-controller="Klinik" asp-action="Index">Klinikler</a>
+    </li>
+    <li class="nav-item">
+        <a class="nav-link text-dark" asp-controller="Hizmet" asp-action="Index">Hizmetler</a>
+    </li>
+}
                     </ul>
 					<partial name="_LoginPartial" />
                 </div>
@@ -34,6 +43,14 @@
     </header>
     <div class="container">
         <main role="main" class="pb-3">
+			@if (TempData["Basari"] is string basariMesaji)
+{
+    <div class="alert alert-success">@basariMesaji</div>
+}
+@if (TempData["Hata"] is string hataMesaji)
+{
+    <div class="alert alert-danger">@hataMesaji</div>
+}
             @RenderBody()
         </main>
     </div>

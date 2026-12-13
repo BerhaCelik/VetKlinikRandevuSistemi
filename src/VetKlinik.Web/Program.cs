@@ -2,8 +2,13 @@ using Microsoft.AspNetCore.Identity;
 using VetKlinik.Web.Models;
 using Microsoft.EntityFrameworkCore;
 using VetKlinik.Web.Data;
+using System.Globalization;
 
 var builder = WebApplication.CreateBuilder(args);
+
+var kultur = new CultureInfo("en-US");
+CultureInfo.DefaultThreadCurrentCulture = kultur;
+CultureInfo.DefaultThreadCurrentUICulture = kultur;
 
 builder.Services.AddDbContext<AppDbContext>(options =>
     options.UseSqlite(builder.Configuration.GetConnectionString("DefaultConnection")));

@@ -1,0 +1,32 @@
+@model VetKlinik.Web.Models.Klinik
+
+<input type="hidden" asp-for="Id" />
+<div asp-validation-summary="ModelOnly" class="text-danger"></div>
+
+<div class="mb-3">
+    <label asp-for="Ad" class="form-label">Klinik Adı</label>
+    <input asp-for="Ad" class="form-control" />
+    <span asp-validation-for="Ad" class="text-danger"></span>
+</div>
+<div class="mb-3">
+    <label asp-for="Adres" class="form-label">Adres</label>
+    <input asp-for="Adres" class="form-control" />
+    <span asp-validation-for="Adres" class="text-danger"></span>
+</div>
+<div class="mb-3">
+    <label asp-for="Telefon" class="form-label">Telefon</label>
+    <input asp-for="Telefon" class="form-control" />
+    <span asp-validation-for="Telefon" class="text-danger"></span>
+</div>
+<div class="row">
+    <div class="col-md-6 mb-3">
+        <label asp-for="CalismaBaslangic" class="form-label">Açılış Saati</label>
+        <input asp-for="CalismaBaslangic" class="form-control" />
+        <span asp-validation-for="CalismaBaslangic" class="text-danger"></span>
+    </div>
+    <div class="col-md-6 mb-3">
+        <label asp-for="CalismaBitis" class="form-label">Kapanış Saati</label>
+        <input asp-for="CalismaBitis" class="form-control" />
+        <span asp-validation-for="CalismaBitis" class="text-danger"></span>
+    </div>
+</div>

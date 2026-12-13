@@ -1,0 +1,47 @@
+@model IEnumerable<VetKlinik.Web.Models.Klinik>
+@{
+    ViewData["Title"] = "Klinikler";
+}
+
+<div class="d-flex justify-content-between align-items-center mb-3">
+    <h2>Klinikler</h2>
+    <a asp-action="Create" class="btn btn-primary">Yeni Klinik</a>
+</div>
+
+<div class="table-responsive">
+    <table class="table table-striped align-middle">
+        <thead>
+            <tr>
+                <th>Ad</th>
+                <th>Adres</th>
+                <th>Telefon</th>
+                <th>Çalışma Saatleri</th>
+                <th>Hizmet</th>
+                <th>Veteriner</th>
+                <th></th>
+            </tr>
+        </thead>
+        <tbody>
+        @foreach (var k in Model)
+        {
+            <tr>
+                <td>@k.Ad</td>
+                <td>@k.Adres</td>
+                <td>@k.Telefon</td>
+                <td>@k.CalismaBaslangic.ToString("HH:mm") - @k.CalismaBitis.ToString("HH:mm")</td>
+                <td>@k.Hizmetler.Count</td>
+                <td>@k.Veterinerler.Count</td>
+                <td class="text-end">
+                    <a asp-action="Edit" asp-route-id="@k.Id" class="btn btn-sm btn-outline-secondary">Düzenle</a>
+                    <a asp-action="Delete" asp-route-id="@k.Id" class="btn btn-sm btn-outline-danger">Sil</a>
+                </td>
+            </tr>
+        }
+        </tbody>
+    </table>
+</div>
+
+@if (!Model.Any())
+{
+    <p class="text-muted">Henüz klinik eklenmemiş.</p>
+}
