@@ -1,0 +1,21 @@
+<partial name="_ValidationScriptsPartial" />
+<script>
+    $(function () {
+        function filtrele() {
+            var klinikId = $('#KlinikId').val();
+            var gorunen = 0;
+
+            $('.hizmet-item').each(function () {
+                var uygun = klinikId !== '' && String($(this).data('klinik')) === klinikId;
+                $(this).toggle(uygun);
+                if (uygun) { gorunen++; }
+                else { $(this).find('input').prop('checked', false); }
+            });
+
+            $('#hizmetYok').toggle(gorunen === 0);
+        }
+
+        $('#KlinikId').on('change', filtrele);
+        filtrele();
+    });
+</script>

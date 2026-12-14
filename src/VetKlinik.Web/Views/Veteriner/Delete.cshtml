@@ -1,0 +1,26 @@
+@model VetKlinik.Web.Models.Veteriner
+@{
+    ViewData["Title"] = "Veteriner Sil";
+}
+
+<h2 class="mb-4">Veteriner Sil</h2>
+<div class="alert alert-warning">
+    Bu veterineri silmek istediğinize emin misiniz? Giriş hesabı da silinecektir.
+</div>
+
+<dl class="row">
+    <dt class="col-sm-3">Ad Soyad</dt>
+    <dd class="col-sm-9">@Model.AdSoyad</dd>
+    <dt class="col-sm-3">Klinik</dt>
+    <dd class="col-sm-9">@Model.Klinik?.Ad</dd>
+    <dt class="col-sm-3">Uzmanlık</dt>
+    <dd class="col-sm-9">@Model.UzmanlikAlanlari</dd>
+    <dt class="col-sm-3">Hizmetler</dt>
+    <dd class="col-sm-9">@string.Join(", ", Model.Hizmetler.Select(h => h.Ad))</dd>
+</dl>
+
+<form asp-action="Delete" method="post">
+    <input type="hidden" asp-for="Id" />
+    <button type="submit" class="btn btn-danger">Evet, Sil</button>
+    <a asp-action="Index" class="btn btn-secondary">Vazgeç</a>
+</form>

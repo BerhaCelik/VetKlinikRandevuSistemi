@@ -1,0 +1,46 @@
+@model IEnumerable<VetKlinik.Web.Models.Veteriner>
+@{
+    ViewData["Title"] = "Veterinerler";
+}
+
+<div class="d-flex justify-content-between align-items-center mb-3">
+    <h2>Veterinerler</h2>
+    <a asp-action="Create" class="btn btn-primary">Yeni Veteriner</a>
+</div>
+
+<div class="table-responsive">
+    <table class="table table-striped align-middle">
+        <thead>
+            <tr>
+                <th>Ad Soyad</th>
+                <th>Klinik</th>
+                <th>Uzmanlık</th>
+                <th>Hizmetler</th>
+                <th>Müsaitlik</th>
+                <th></th>
+            </tr>
+        </thead>
+        <tbody>
+        @foreach (var v in Model)
+        {
+            <tr>
+                <td>@v.AdSoyad</td>
+                <td>@v.Klinik?.Ad</td>
+                <td>@v.UzmanlikAlanlari</td>
+                <td>@string.Join(", ", v.Hizmetler.Select(h => h.Ad))</td>
+                <td>@v.Musaitlikler.Count kayıt</td>
+                <td class="text-end">
+                    <a asp-action="Musaitlik" asp-route-id="@v.Id" class="btn btn-sm btn-outline-primary">Müsaitlik</a>
+                    <a asp-action="Edit" asp-route-id="@v.Id" class="btn btn-sm btn-outline-secondary">Düzenle</a>
+                    <a asp-action="Delete" asp-route-id="@v.Id" class="btn btn-sm btn-outline-danger">Sil</a>
+                </td>
+            </tr>
+        }
+        </tbody>
+    </table>
+</div>
+
+@if (!Model.Any())
+{
+    <p class="text-muted">Henüz veteriner eklenmemiş.</p>
+}

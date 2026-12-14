@@ -1,0 +1,69 @@
+@using VetKlinik.Web.Models
+@model VetKlinik.Web.ViewModels.VeterinerFormViewModel
+
+<input type="hidden" asp-for="Id" />
+<input type="hidden" asp-for="Duzenleme" />
+<div asp-validation-summary="ModelOnly" class="text-danger"></div>
+
+<div class="mb-3">
+    <label asp-for="KlinikId" class="form-label"></label>
+    <select asp-for="KlinikId" asp-items="(SelectList)ViewBag.Klinikler" class="form-select">
+        <option value="">Seçiniz...</option>
+    </select>
+    <span asp-validation-for="KlinikId" class="text-danger"></span>
+</div>
+
+<div class="mb-3">
+    <label asp-for="AdSoyad" class="form-label"></label>
+    <input asp-for="AdSoyad" class="form-control" />
+    <span asp-validation-for="AdSoyad" class="text-danger"></span>
+</div>
+
+<div class="mb-3">
+    <label asp-for="UzmanlikAlanlari" class="form-label"></label>
+    <input asp-for="UzmanlikAlanlari" class="form-control" placeholder="Örn: Küçük hayvan, Cerrahi, Dermatoloji" />
+    <span asp-validation-for="UzmanlikAlanlari" class="text-danger"></span>
+</div>
+
+@if (Model.Duzenleme)
+{
+    <div class="mb-3">
+        <label asp-for="Email" class="form-label"></label>
+        <input value="@Model.Email" class="form-control" disabled />
+        <div class="form-text">Giriş hesabı e-postası değiştirilemez.</div>
+    </div>
+}
+else
+{
+    <div class="row">
+        <div class="col-md-6 mb-3">
+            <label asp-for="Email" class="form-label"></label>
+            <input asp-for="Email" class="form-control" />
+            <span asp-validation-for="Email" class="text-danger"></span>
+        </div>
+        <div class="col-md-6 mb-3">
+            <label asp-for="Password" class="form-label"></label>
+            <input asp-for="Password" class="form-control" />
+            <span asp-validation-for="Password" class="text-danger"></span>
+        </div>
+    </div>
+}
+
+<div class="mb-3">
+    <label class="form-label">Verebildiği Hizmetler</label>
+    <div id="hizmetKutusu" class="border rounded p-2">
+        @foreach (var h in (List<Hizmet>)ViewBag.Hizmetler)
+        {
+            <div class="form-check hizmet-item" data-klinik="@h.KlinikId">
+                <input class="form-check-input" type="checkbox" name="SecilenHizmetIds"
+                       value="@h.Id" id="hizmet_@h.Id"
+                       @(Model.SecilenHizmetIds.Contains(h.Id) ? "checked" : "") />
+                <label class="form-check-label" for="hizmet_@h.Id">
+                    @h.Ad (@h.SureDakika dk)
+                </label>
+            </div>
+        }
+        <div id="hizmetYok" class="text-muted">Önce bir klinik seçiniz veya seçilen klinikte hizmet tanımlayınız.</div>
+    </div>
+    <span asp-validation-for="SecilenHizmetIds" class="text-danger"></span>
+</div>

@@ -1,0 +1,82 @@
+@using System.Globalization
+@model VetKlinik.Web.Models.Veteriner
+@{
+    ViewData["Title"] = "Müsaitlik Saatleri";
+    var tr = new CultureInfo("tr-TR");
+    var gunler = new[]
+    {
+        DayOfWeek.Monday, DayOfWeek.Tuesday, DayOfWeek.Wednesday, DayOfWeek.Thursday,
+        DayOfWeek.Friday, DayOfWeek.Saturday, DayOfWeek.Sunday
+    };
+}
+
+<h2 class="mb-1">Müsaitlik Saatleri</h2>
+<p class="text-muted">
+    @Model.AdSoyad · @Model.Klinik?.Ad
+    (Klinik saatleri: @Model.Klinik?.CalismaBaslangic.ToString("HH:mm") - @Model.Klinik?.CalismaBitis.ToString("HH:mm"))
+</p>
+
+<div class="row">
+    <div class="col-md-5 mb-4">
+        <div class="card">
+            <div class="card-body">
+                <h5 class="card-title">Yeni Aralık Ekle</h5>
+                <form asp-action="MusaitlikEkle" asp-route-id="@Model.Id" method="post">
+                    <div class="mb-3">
+                        <label class="form-label" for="gun">Gün</label>
+                        <select id="gun" name="gun" class="form-select" required>
+                            @foreach (var g in gunler)
+                            {
+                                <option value="@((int)g)">@tr.DateTimeFormat.GetDayName(g)</option>
+                            }
+                        </select>
+                    </div>
+                    <div class="row">
+                        <div class="col-6 mb-3">
+                            <label class="form-label" for="baslangic">Başlangıç</label>
+                            <input id="baslangic" name="baslangic" type="time" class="form-control" required />
+                        </div>
+                        <div class="col-6 mb-3">
+                            <label class="form-label" for="bitis">Bitiş</label>
+                            <input id="bitis" name="bitis" type="time" class="form-control" required />
+                        </div>
+                    </div>
+                    <button type="submit" class="btn btn-primary">Ekle</button>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-md-7">
+        <table class="table table-striped align-middle">
+            <thead>
+                <tr><th>Gün</th><th>Saat Aralığı</th><th></th></tr>
+            </thead>
+            <tbody>
+            @foreach (var g in gunler)
+            {
+                foreach (var m in Model.Musaitlikler.Where(x => x.Gun == g).OrderBy(x => x.BaslangicSaati))
+                {
+                    <tr>
+                        <td>@tr.DateTimeFormat.GetDayName(m.Gun)</td>
+                        <td>@m.BaslangicSaati.ToString("HH:mm") - @m.BitisSaati.ToString("HH:mm")</td>
+                        <td class="text-end">
+                            <form asp-action="MusaitlikSil" asp-route-id="@Model.Id" method="post" class="d-inline">
+                                <input type="hidden" name="musaitlikId" value="@m.Id" />
+                                <button type="submit" class="btn btn-sm btn-outline-danger">Sil</button>
+                            </form>
+                        </td>
+                    </tr>
+                }
+            }
+            </tbody>
+        </table>
+
+        @if (!Model.Musaitlikler.Any())
+        {
+            <p class="text-muted">Henüz müsaitlik tanımlanmamış. Hekim için randevu alınamaz.</p>
+        }
+
+        <a asp-action="Index" class="btn btn-secondary">Veteriner Listesine Dön</a>
+    </div>
+</div>
