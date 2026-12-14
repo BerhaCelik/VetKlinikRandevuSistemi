@@ -488,3 +488,6 @@ appsettings.Development.json
 secrets.json
 *.db
 *.sqlite
+
+
+Add-Content .gitignore "`n# Kullanici yuklemeleri`nsrc/VetKlinik.Web/wwwroot/uploads/"

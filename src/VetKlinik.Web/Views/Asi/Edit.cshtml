@@ -1,0 +1,21 @@
+@model VetKlinik.Web.Models.AsiKaydi
+@{
+    ViewData["Title"] = "Aşı Kaydı Düzenle";
+    var hayvan = (VetKlinik.Web.Models.EvcilHayvan)ViewBag.Hayvan;
+}
+
+<h2 class="mb-1">Aşı Kaydı Düzenle</h2>
+<p class="text-muted">@hayvan.Ad (@hayvan.Tur)</p>
+<div class="row">
+    <div class="col-md-6">
+        <form asp-action="Edit" method="post">
+            <partial name="_Form" />
+            <button type="submit" class="btn btn-primary">Güncelle</button>
+            <a asp-action="Index" asp-route-hayvanId="@Model.EvcilHayvanId" class="btn btn-secondary">Vazgeç</a>
+        </form>
+    </div>
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}
