@@ -1,3 +1,4 @@
+using VetKlinik.Web.Services;
 using Microsoft.AspNetCore.Identity;
 using VetKlinik.Web.Models;
 using Microsoft.EntityFrameworkCore;
@@ -14,6 +15,7 @@ builder.Services.AddDbContext<AppDbContext>(options =>
     options.UseSqlite(builder.Configuration.GetConnectionString("DefaultConnection")));
 
 builder.Services.AddIdentity<ApplicationUser, IdentityRole>(options =>
+
 {
     // Ödevdeki admin parolası "sau" olduğu için kurallar gevşetildi
     options.Password.RequiredLength = 3;
@@ -23,8 +25,11 @@ builder.Services.AddIdentity<ApplicationUser, IdentityRole>(options =>
     options.Password.RequireNonAlphanumeric = false;
     options.User.RequireUniqueEmail = true;
 })
+
 .AddEntityFrameworkStores<AppDbContext>()
 .AddDefaultTokenProviders();
+
+builder.Services.AddScoped<IRandevuService, RandevuService>();
 
 builder.Services.ConfigureApplicationCookie(options =>
 {

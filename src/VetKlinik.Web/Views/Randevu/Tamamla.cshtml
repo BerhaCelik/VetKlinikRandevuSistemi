@@ -1,0 +1,29 @@
+@model VetKlinik.Web.ViewModels.RandevuTamamlaViewModel
+@{
+    ViewData["Title"] = "Muayene Notu";
+}
+
+<h2 class="mb-1">Randevuyu Tamamla</h2>
+<p class="text-muted">@Model.HayvanAdi · @Model.HizmetAdi · @Model.Zaman</p>
+
+<div class="row">
+    <div class="col-md-8">
+        <form asp-action="Tamamla" method="post">
+            <input type="hidden" asp-for="Id" />
+            <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+
+            <div class="mb-3">
+                <label asp-for="MuayeneNotu" class="form-label"></label>
+                <textarea asp-for="MuayeneNotu" class="form-control" rows="6"></textarea>
+                <span asp-validation-for="MuayeneNotu" class="text-danger"></span>
+            </div>
+
+            <button type="submit" class="btn btn-primary">Kaydet</button>
+            <a asp-action="Index" class="btn btn-secondary">Vazgeç</a>
+        </form>
+    </div>
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

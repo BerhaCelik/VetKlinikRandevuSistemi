@@ -1,0 +1,105 @@
+@model VetKlinik.Web.ViewModels.RandevuFormViewModel
+@{
+    ViewData["Title"] = "Randevu Al";
+}
+
+<h2 class="mb-4">Randevu Al</h2>
+<div class="row">
+    <div class="col-lg-8">
+        <form asp-action="Create" method="post">
+            <div asp-validation-summary="ModelOnly" class="alert alert-danger"></div>
+
+            <div class="row">
+                <div class="col-md-6 mb-3">
+                    <label asp-for="EvcilHayvanId" class="form-label"></label>
+                    <select asp-for="EvcilHayvanId" asp-items="(List<SelectListItem>)ViewBag.Hayvanlar" class="form-select">
+                        <option value="">Seçiniz...</option>
+                    </select>
+                    <span asp-validation-for="EvcilHayvanId" class="text-danger"></span>
+                </div>
+                <div class="col-md-6 mb-3">
+                    <label asp-for="HizmetId" class="form-label"></label>
+                    <select asp-for="HizmetId" asp-items="(List<SelectListItem>)ViewBag.Hizmetler" class="form-select">
+                        <option value="">Seçiniz...</option>
+                    </select>
+                    <span asp-validation-for="HizmetId" class="text-danger"></span>
+                </div>
+            </div>
+
+            <div class="mb-3">
+                <label asp-for="Tarih" class="form-label"></label>
+                <input asp-for="Tarih" type="date" min="@DateTime.Today.ToString("yyyy-MM-dd")" class="form-control" />
+                <span asp-validation-for="Tarih" class="text-danger"></span>
+            </div>
+
+            <div class="mb-3">
+                <label class="form-label">Uygun Veteriner ve Saatler</label>
+                <div id="slotKutusu" class="border rounded p-3"></div>
+                <input type="hidden" asp-for="VeterinerId" />
+                <input type="hidden" asp-for="Saat" />
+                <span asp-validation-for="VeterinerId" class="text-danger"></span>
+                <span asp-validation-for="Saat" class="text-danger"></span>
+                <div id="secimOzeti" class="mt-2 fw-semibold text-success"></div>
+            </div>
+
+            <button type="submit" id="gonder" class="btn btn-primary" disabled>Randevu Talep Et</button>
+            <a asp-action="Index" class="btn btn-secondary">Vazgeç</a>
+        </form>
+    </div>
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+    <script>
+        $(function () {
+            var $kutu = $('#slotKutusu');
+            var $gonder = $('#gonder');
+
+            function mesaj(metin) {
+                $kutu.empty().append($('<span class="text-muted">').text(metin));
+            }
+
+            function yukle() {
+                $('#VeterinerId').val('');
+                $('#Saat').val('');
+                $('#secimOzeti').text('');
+                $gonder.prop('disabled', true);
+
+                var hizmet = $('#HizmetId').val();
+                var tarih = $('#Tarih').val();
+                if (!hizmet || !tarih) { mesaj('Önce hizmet ve tarih seçiniz.'); return; }
+
+                mesaj('Yükleniyor...');
+                $.getJSON('@Url.Action("UygunSaatler", "Randevu")', { hizmetId: hizmet, tarih: tarih })
+                    .done(function (liste) {
+                        $kutu.empty();
+                        if (!liste.length) {
+                            mesaj('Bu gün için uygun saat bulunamadı. Başka bir tarih veya hizmet deneyin.');
+                            return;
+                        }
+                        $.each(liste, function (_, v) {
+                            var $blok = $('<div class="mb-2">');
+                            $blok.append($('<div class="fw-semibold mb-1">').text(v.veterinerAd));
+                            $.each(v.saatler, function (_, saat) {
+                                var $btn = $('<button type="button" class="btn btn-outline-primary btn-sm me-1 mb-1">').text(saat);
+                                $btn.on('click', function () {
+                                    $kutu.find('button').removeClass('active');
+                                    $(this).addClass('active');
+                                    $('#VeterinerId').val(v.veterinerId);
+                                    $('#Saat').val(saat);
+                                    $('#secimOzeti').text('Seçilen: ' + v.veterinerAd + ' - ' + saat);
+                                    $gonder.prop('disabled', false);
+                                });
+                                $blok.append($btn);
+                            });
+                            $kutu.append($blok);
+                        });
+                    })
+                    .fail(function () { mesaj('Saatler yüklenemedi. Sayfayı yenileyip tekrar deneyin.'); });
+            }
+
+            $('#HizmetId, #Tarih').on('change', yukle);
+            yukle();
+        });
+    </script>
+}
