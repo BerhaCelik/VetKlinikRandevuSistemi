@@ -1,0 +1,96 @@
+@{
+    ViewData["Title"] = "Raporlar";
+}
+
+<h2 class="mb-1">Hizmet Raporu</h2>
+<p class="text-muted">Veriler REST API'den (<code>/api/raporlar/hizmet-ozeti</code>) çekilir. Ciro yalnızca tamamlanan randevuları kapsar.</p>
+
+<div class="row g-3 align-items-end mb-3">
+    <div class="col-auto">
+        <label class="form-label" for="baslangic">Başlangıç</label>
+        <input type="date" id="baslangic" class="form-control" />
+    </div>
+    <div class="col-auto">
+        <label class="form-label" for="bitis">Bitiş</label>
+        <input type="date" id="bitis" class="form-control" />
+    </div>
+    <div class="col-auto">
+        <button type="button" id="getir" class="btn btn-primary">Raporu Getir</button>
+        <button type="button" id="temizle" class="btn btn-secondary">Temizle</button>
+    </div>
+</div>
+
+<div id="hata" class="alert alert-danger d-none"></div>
+
+<div class="table-responsive">
+    <table class="table table-striped align-middle">
+        <thead>
+            <tr>
+                <th>Hizmet</th>
+                <th class="text-end">Randevu Sayısı</th>
+                <th class="text-end">Tamamlanan</th>
+                <th class="text-end">Ciro</th>
+            </tr>
+        </thead>
+        <tbody id="rapor"></tbody>
+        <tfoot id="toplam"></tfoot>
+    </table>
+</div>
+
+@section Scripts {
+    <script>
+        $(function () {
+            var para = function (n) {
+                return n.toLocaleString('tr-TR', { minimumFractionDigits: 2, maximumFractionDigits: 2 }) + ' ₺';
+            };
+
+            function yukle() {
+                var veri = {};
+                if ($('#baslangic').val()) veri.baslangic = $('#baslangic').val();
+                if ($('#bitis').val()) veri.bitis = $('#bitis').val();
+
+                $('#hata').addClass('d-none');
+                $.getJSON('/api/raporlar/hizmet-ozeti', veri)
+                    .done(function (liste) {
+                        var $govde = $('#rapor').empty();
+                        var $alt = $('#toplam').empty();
+
+                        if (!liste.length) {
+                            $govde.append($('<tr>').append(
+                                $('<td colspan="4" class="text-muted">').text('Bu aralıkta kayıt bulunamadı.')));
+                            return;
+                        }
+
+                        var adet = 0, tamam = 0, ciro = 0;
+                        $.each(liste, function (_, x) {
+                            adet += x.randevuSayisi;
+                            tamam += x.tamamlananSayisi;
+                            ciro += x.ciro;
+                            $govde.append($('<tr>')
+                                .append($('<td>').text(x.hizmetAdi))
+                                .append($('<td class="text-end">').text(x.randevuSayisi))
+                                .append($('<td class="text-end">').text(x.tamamlananSayisi))
+                                .append($('<td class="text-end">').text(para(x.ciro))));
+                        });
+
+                        $alt.append($('<tr class="fw-bold">')
+                            .append($('<td>').text('Toplam'))
+                            .append($('<td class="text-end">').text(adet))
+                            .append($('<td class="text-end">').text(tamam))
+                            .append($('<td class="text-end">').text(para(ciro))));
+                    })
+                    .fail(function (xhr) {
+                        var detay = xhr.responseJSON && xhr.responseJSON.detail;
+                        $('#hata').text(detay || 'Rapor alınamadı (HTTP ' + xhr.status + ').').removeClass('d-none');
+                    });
+            }
+
+            $('#getir').on('click', yukle);
+            $('#temizle').on('click', function () {
+                $('#baslangic, #bitis').val('');
+                yukle();
+            });
+            yukle();
+        });
+    </script>
+}

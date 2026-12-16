@@ -70,7 +70,7 @@
                 if (!hizmet || !tarih) { mesaj('Önce hizmet ve tarih seçiniz.'); return; }
 
                 mesaj('Yükleniyor...');
-                $.getJSON('@Url.Action("UygunSaatler", "Randevu")', { hizmetId: hizmet, tarih: tarih })
+                $.getJSON('/api/hizmetler/' + encodeURIComponent(hizmet) + '/uygun-veterinerler', { tarih: tarih })
                     .done(function (liste) {
                         $kutu.empty();
                         if (!liste.length) {
@@ -95,7 +95,10 @@
                             $kutu.append($blok);
                         });
                     })
-                    .fail(function () { mesaj('Saatler yüklenemedi. Sayfayı yenileyip tekrar deneyin.'); });
+                    .fail(function (xhr) {
+    var detay = xhr.responseJSON && xhr.responseJSON.detail;
+    mesaj(detay || 'Saatler yüklenemedi. Sayfayı yenileyip tekrar deneyin.');
+});
             }
 
             $('#HizmetId, #Tarih').on('change', yukle);
