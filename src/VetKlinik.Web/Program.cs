@@ -4,6 +4,9 @@ using VetKlinik.Web.Models;
 using Microsoft.EntityFrameworkCore;
 using VetKlinik.Web.Data;
 using System.Globalization;
+using Microsoft.AspNetCore.Authentication;
+using Microsoft.AspNetCore.Authorization;
+using VetKlinik.Web.Mcp;
 
 var builder = WebApplication.CreateBuilder(args);
 
@@ -58,6 +61,16 @@ builder.Services.ConfigureApplicationCookie(options =>
     };
 });
 
+// MCP ucu için Bearer erişim anahtarı doğrulaması (çerez şemasını etkilemez)
+builder.Services.AddAuthentication()
+    .AddScheme<AuthenticationSchemeOptions, ErisimAnahtariHandler>(ErisimAnahtariHandler.Sema, _ => { });
+
+builder.Services.AddHttpContextAccessor();
+
+builder.Services.AddMcpServer()
+    .WithHttpTransport()
+    .WithToolsFromAssembly();
+
 // Add services to the container.
 builder.Services.AddControllersWithViews();
 
@@ -92,6 +105,8 @@ app.MapControllerRoute(
     name: "default",
     pattern: "{controller=Home}/{action=Index}/{id?}")
     .WithStaticAssets();
-
+	
+app.MapMcp("/mcp").RequireAuthorization(
+    new AuthorizeAttribute { AuthenticationSchemes = ErisimAnahtariHandler.Sema });
 
 app.Run();

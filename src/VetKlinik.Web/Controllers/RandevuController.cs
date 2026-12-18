@@ -72,11 +72,6 @@ public class RandevuController : Controller
         return View(vm);
     }
 
-    // Uygun saatleri JSON olarak döner (formdaki jQuery çağırır)
-    [HttpGet]
-    [Authorize(Roles = UyeRolleri)]
-    public async Task<IActionResult> UygunSaatler(int hizmetId, DateOnly tarih)
-        => Json(await _service.UygunSaatlerAsync(hizmetId, tarih));
 
     // ---------- Durum işlemleri ----------
     [HttpPost, ValidateAntiForgeryToken]

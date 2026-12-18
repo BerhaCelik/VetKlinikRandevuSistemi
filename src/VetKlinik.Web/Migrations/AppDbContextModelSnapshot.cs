@@ -255,6 +255,42 @@ namespace VetKlinik.Web.Migrations
                     b.ToTable("AsiKayitlari");
                 });
 
+            modelBuilder.Entity("VetKlinik.Web.Models.ErisimAnahtari", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("INTEGER");
+
+                    b.Property<string>("Ad")
+                        .IsRequired()
+                        .HasMaxLength(100)
+                        .HasColumnType("TEXT");
+
+                    b.Property<string>("AnahtarHash")
+                        .IsRequired()
+                        .HasMaxLength(64)
+                        .HasColumnType("TEXT");
+
+                    b.Property<bool>("Iptal")
+                        .HasColumnType("INTEGER");
+
+                    b.Property<string>("KullaniciId")
+                        .IsRequired()
+                        .HasColumnType("TEXT");
+
+                    b.Property<DateTime>("OlusturmaZamani")
+                        .HasColumnType("TEXT");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("AnahtarHash")
+                        .IsUnique();
+
+                    b.HasIndex("KullaniciId");
+
+                    b.ToTable("ErisimAnahtarlari");
+                });
+
             modelBuilder.Entity("VetKlinik.Web.Models.EvcilHayvan", b =>
                 {
                     b.Property<int>("Id")
@@ -533,6 +569,17 @@ namespace VetKlinik.Web.Migrations
                         .IsRequired();
 
                     b.Navigation("EvcilHayvan");
+                });
+
+            modelBuilder.Entity("VetKlinik.Web.Models.ErisimAnahtari", b =>
+                {
+                    b.HasOne("VetKlinik.Web.Models.ApplicationUser", "Kullanici")
+                        .WithMany()
+                        .HasForeignKey("KullaniciId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.Navigation("Kullanici");
                 });
 
             modelBuilder.Entity("VetKlinik.Web.Models.Hizmet", b =>

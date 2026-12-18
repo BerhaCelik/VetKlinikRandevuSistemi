@@ -1,0 +1,56 @@
+@model IEnumerable<VetKlinik.Web.Models.ErisimAnahtari>
+@{
+    ViewData["Title"] = "MCP Erişim Anahtarlarım";
+    var mcpUrl = $"{Context.Request.Scheme}://{Context.Request.Host}/mcp";
+}
+
+<h2 class="mb-2">MCP Erişim Anahtarlarım</h2>
+<p class="text-muted">
+    Yapay zekâ asistanları (MCP istemcileri) bu anahtarla adınıza işlem yapabilir.
+    MCP adresi: <code>@mcpUrl</code>
+</p>
+
+<form asp-action="Olustur" method="post" class="row g-2 mb-4">
+    <div class="col-md-6">
+        <input name="ad" class="form-control" maxlength="100" required
+               placeholder="Anahtar adı (örn: MCP Inspector)" />
+    </div>
+    <div class="col-auto">
+        <button type="submit" class="btn btn-primary">Yeni Anahtar Oluştur</button>
+    </div>
+</form>
+
+<div class="table-responsive">
+    <table class="table table-striped align-middle">
+        <thead>
+            <tr><th>Ad</th><th>Oluşturma</th><th>Durum</th><th></th></tr>
+        </thead>
+        <tbody>
+        @foreach (var a in Model)
+        {
+            <tr>
+                <td>@a.Ad</td>
+                <td>@a.OlusturmaZamani.ToString("dd.MM.yyyy HH:mm")</td>
+                <td>
+                    @if (a.Iptal) { <span class="badge bg-secondary">İptal edildi</span> }
+                    else { <span class="badge bg-success">Aktif</span> }
+                </td>
+                <td class="text-end">
+                    @if (!a.Iptal)
+                    {
+                        <form asp-action="Iptal" asp-route-id="@a.Id" method="post" class="d-inline"
+                              onsubmit="return confirm('Anahtar iptal edilsin mi?');">
+                            <button type="submit" class="btn btn-sm btn-outline-danger">İptal Et</button>
+                        </form>
+                    }
+                </td>
+            </tr>
+        }
+        </tbody>
+    </table>
+</div>
+
+@if (!Model.Any())
+{
+    <p class="text-muted">Henüz anahtarınız yok.</p>
+}

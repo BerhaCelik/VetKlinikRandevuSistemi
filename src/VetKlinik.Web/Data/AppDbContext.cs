@@ -15,10 +15,13 @@ public class AppDbContext : IdentityDbContext<ApplicationUser>
     public DbSet<EvcilHayvan> EvcilHayvanlar => Set<EvcilHayvan>();
     public DbSet<AsiKaydi> AsiKayitlari => Set<AsiKaydi>();
     public DbSet<Randevu> Randevular => Set<Randevu>();
+	public DbSet<ErisimAnahtari> ErisimAnahtarlari => Set<ErisimAnahtari>();
 
     protected override void OnModelCreating(ModelBuilder modelBuilder)
     {
         base.OnModelCreating(modelBuilder);
+
+		modelBuilder.Entity<ErisimAnahtari>().HasIndex(a => a.AnahtarHash).IsUnique();
 
         modelBuilder.Entity<Hizmet>().Property(h => h.Ucret).HasPrecision(10, 2);
         modelBuilder.Entity<Randevu>().Property(r => r.Ucret).HasPrecision(10, 2);

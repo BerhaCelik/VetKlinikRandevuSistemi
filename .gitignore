@@ -491,3 +491,5 @@ secrets.json
 
 
 Add-Content .gitignore "`n# Kullanici yuklemeleri`nsrc/VetKlinik.Web/wwwroot/uploads/"
+
+Add-Content .gitignore "`n# MCP istemci ayarlari (anahtar icerebilir)`n.vscode/mcp.json`n*.token"

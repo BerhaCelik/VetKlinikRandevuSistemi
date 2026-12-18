@@ -1,0 +1,33 @@
+@model string
+@{
+    ViewData["Title"] = "Anahtar Oluşturuldu";
+    var mcpUrl = $"{Context.Request.Scheme}://{Context.Request.Host}/mcp";
+}
+
+<h2 class="mb-3">Anahtar oluşturuldu: @ViewBag.Ad</h2>
+<div class="alert alert-warning">
+    Bu anahtar <strong>yalnızca şimdi</strong> gösterilir. Kaybederseniz yeni bir anahtar oluşturmanız gerekir.
+    Anahtarı kimseyle paylaşmayın ve GitHub'a yüklemeyin.
+</div>
+
+<div class="input-group mb-3">
+    <input id="anahtar" type="text" class="form-control font-monospace" value="@Model" readonly />
+    <button type="button" id="kopyala" class="btn btn-outline-primary">Kopyala</button>
+</div>
+
+<p>MCP istemcisinde şu bilgileri kullanın:</p>
+<ul>
+    <li>Adres (Streamable HTTP): <code>@mcpUrl</code></li>
+    <li>Başlık: <code>Authorization: Bearer @Model</code></li>
+</ul>
+
+<a asp-action="Index" class="btn btn-secondary">Anahtarlarıma Dön</a>
+
+@section Scripts {
+    <script>
+        $('#kopyala').on('click', function () {
+            navigator.clipboard.writeText($('#anahtar').val());
+            $(this).text('Kopyalandı');
+        });
+    </script>
+}
